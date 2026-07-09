@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background-color: #0a0e1a;
+  }
+  body {
+    @apply text-gray-100 font-sans antialiased;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #0d1220; }
+  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .surface-card {
+    @apply bg-[#111827] border border-[#1f2937] rounded-xl;
+  }
+  .surface-card-hover {
+    @apply bg-[#111827] border border-[#1f2937] rounded-xl
+           transition-all duration-200
+           hover:border-[#374151] hover:bg-[#131d30];
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply w-full bg-[#0d1220] border border-[#1f2937] rounded-lg
+           px-4 py-2.5 text-gray-100 placeholder-gray-600 text-sm
+           focus:outline-none focus:border-blue-500/60
+           focus:ring-1 focus:ring-blue-500/30
+           transition-colors duration-200;
+  }
+  .input-label {
+    @apply block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider;
+  }
+  select.input-field {
+    @apply cursor-pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1.25rem;
+    padding-right: 2.5rem;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-blue-600 hover:bg-blue-500 active:bg-blue-700
+           text-white text-sm font-medium
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-[#1f2937] hover:bg-[#374151] active:bg-[#1f2937]
+           text-gray-200 text-sm font-medium
+           border border-[#374151] hover:border-[#4b5563]
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-red-500/10 hover:bg-red-500/20
+           text-red-400 text-sm font-medium
+           border border-red-500/25 hover:border-red-500/40
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg
+           text-gray-400 hover:text-gray-200 hover:bg-white/[0.04]
+           text-sm transition-all duration-200;
+  }
+
+  /* ── Table ── */
+  .th { @apply px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider; }
+  .td { @apply px-4 py-3 text-sm text-gray-300; }
+  .tr-hover { @apply border-t border-[#1f2937] hover:bg-[#131d30] transition-colors duration-150; }
+
+  /* ── Tooltip ── */
+  .tooltip-host {
+    @apply relative;
+  }
+  .tooltip-host .tooltip-text {
+    @apply absolute z-50 bottom-full mb-2 left-1/2 -translate-x-1/2
+           px-2.5 py-1.5 rounded-lg text-xs text-gray-200 whitespace-nowrap
+           bg-[#374151] border border-[#4b5563] shadow-lg
+           opacity-0 pointer-events-none transition-opacity duration-200;
+  }
+  .tooltip-host:hover .tooltip-text {
+    @apply opacity-100;
+  }
+
+  /* ── Mono ── */
+  .mono { @apply font-mono; }
+
+  /* ── Permission pill (Users page) ── */
+  .perm-pill {
+    @apply text-[10px] font-mono px-1.5 py-0.5 rounded border;
+  }
+
+  /* ── Page ── */
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+  .page-title {
+    @apply text-2xl font-semibold text-gray-100;
+  }
+  .page-subtitle {
+    @apply text-sm text-gray-500 mt-1;
+  }
+}
